@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8521
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.generalsecondaryeducation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8521")
+  (:iri-base "https://itonami.cloud/ns/general-secondary-education#")
+
+  (class :general-secondary-education/StudentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:general-secondary-education/DomainGovernedArtifact])
+    (:primary-key :general-secondary-education/entityId)
+    (:required [:general-secondary-education/entityId :general-secondary-education/givenName :general-secondary-education/familyName :general-secondary-education/enrollmentDate :general-secondary-education/expectedGraduationYear :general-secondary-education/isEnrolled])
+    (:invariant "A StudentRecord must have a non-null enrollmentDate and isEnrolled=true before any JurisdictionAssessment can be created.")
+    (:meaning "Governs the student intake workflow ensuring all required fields are captured before enrollment."))
+
+  (class :general-secondary-education/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:general-secondary-education/DomainGovernedArtifact])
+    (:primary-key :general-secondary-education/entityId)
+    (:required [:general-secondary-education/entityId :general-secondary-education/jurisdictionCode :general-secondary-education/assessmentDate :general-secondary-education/isEligible :general-secondary-education/residencyMonths])
+    (:invariant "A GraduationEvent cannot be approved unless all mandatory CurriculumPhase records are satisfied for the associated StudentRecord.")
+    (:meaning "Enforces curriculum phase ordering and mandatory phase completion before graduation."))
+
+  (class :general-secondary-education/AcademicIntegrityScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:general-secondary-education/DomainGovernedArtifact])
+    (:primary-key :general-secondary-education/entityId)
+    (:required [:general-secondary-education/entityId :general-secondary-education/screeningDate :general-secondary-education/integrityScore :general-secondary-education/isFlagged :general-secondary-education/reviewNotes])
+    (:invariant "A GradeRecord cannot be finalized (isFinalized=true) unless the associated AcademicIntegrityScreening has isFlagged=false.")
+    (:meaning "Acts as a gate between integrity screening and grade finalization."))
+
+  (class :general-secondary-education/GradeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:general-secondary-education/DomainGovernedArtifact])
+    (:primary-key :general-secondary-education/entityId)
+    (:required [:general-secondary-education/entityId :general-secondary-education/courseCode :general-secondary-education/termLabel :general-secondary-education/finalScore :general-secondary-education/isFinalized :general-secondary-education/finalizationDate])
+    (:invariant "A StudentRecord must have at least one JurisdictionAssessment with isEligible=true before any GradeRecord can be created.")
+    (:meaning "Validates jurisdiction requirements before allowing curriculum progression."))
+
+  (class :general-secondary-education/GraduationEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:general-secondary-education/DomainGovernedArtifact])
+    (:primary-key :general-secondary-education/entityId)
+    (:required [:general-secondary-education/entityId :general-secondary-education/graduationDate :general-secondary-education/diplomaNumber :general-secondary-education/cumulativeGpa :general-secondary-education/isConferralApproved])
+    (:invariant "A GraduationEvent with isConferralApproved=true requires cumulativeGpa > 0.0, all linked GradeRecords finalized, and no flagged AcademicInte")
+    (:meaning "Arbitrates the final graduation decision by aggregating grades, integrity status, and jurisdiction eligibility."))
+
+  (class :general-secondary-education/CurriculumPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:general-secondary-education/DomainGovernedArtifact])
+    (:primary-key :general-secondary-education/entityId)
+    (:required [:general-secondary-education/entityId :general-secondary-education/phaseLabel :general-secondary-education/phaseOrder :general-secondary-education/isMandatory :general-secondary-education/description])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A defined phase within the secondary education curriculum progression model."))
+
+  (relation :general-secondary-education/studentHasJurisdictionAssessment
+    (:from :general-secondary-education/StudentRecord)
+    (:to :general-secondary-education/JurisdictionAssessment)
+    (:foreign-key :general-secondary-education/entityId))
+
+  (relation :general-secondary-education/studentHasIntegrityScreening
+    (:from :general-secondary-education/StudentRecord)
+    (:to :general-secondary-education/AcademicIntegrityScreening)
+    (:foreign-key :general-secondary-education/entityId))
+
+  (relation :general-secondary-education/studentHasGradeRecords
+    (:from :general-secondary-education/StudentRecord)
+    (:to :general-secondary-education/GradeRecord)
+    (:foreign-key :general-secondary-education/entityId))
+
+  (relation :general-secondary-education/studentHasGraduationEvent
+    (:from :general-secondary-education/StudentRecord)
+    (:to :general-secondary-education/GraduationEvent)
+    (:foreign-key :general-secondary-education/entityId))
+
+  (relation :general-secondary-education/curriculumPhaseContainsGradeRecords
+    (:from :general-secondary-education/CurriculumPhase)
+    (:to :general-secondary-education/GradeRecord)
+    (:foreign-key :general-secondary-education/entityId))
+
+  (action :general-secondary-education/register-student-intake
+    (:target :general-secondary-education/StudentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new student record and initiates the intake workflow for a prospective secondary education student."))
+
+  (action :general-secondary-education/perform-jurisdiction-eligibility-check
+    (:target :general-secondary-education/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates a student's eligibility under a specific jurisdiction's secondary education requirements."))
+
+  (action :general-secondary-education/conduct-academic-integrity-screening
+    (:target :general-secondary-education/AcademicIntegrityScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs an academic integrity screening on a student prior to grade finalization."))
+
+  (action :general-secondary-education/finalize-grade-entry
+    (:target :general-secondary-education/GradeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a grade record as finalized, locking the score and recording the finalization timestamp."))
+
+  (action :general-secondary-education/approve-graduation-conferral
+    (:target :general-secondary-education/GraduationEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a graduation event, issuing a diploma and confirming completion of secondary education requirements."))
+
+)
