@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-852-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8521",
+  "ontologySha256": "1aba9b6192c8924e906d95e2b93a34a48f30593b6c3ec0fd31f8519029c26e61",
+  "ontologyMetadataSha256": "0ea78c5488121834c20d6fe23bae0427406f4a4756e34c35640e28b3c767723a",
+  "sdkTreeSha256": "4c53af4287078d31db9e67b9d05d8e18d06eec86d2be611d8a418a388a12fcd5",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "186d7b10885b79d2bb77f1417c8053ab72dd0e354d9448cce92174708cd1a540"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "af6355db4f763c1fb2c19290ffb4fbe6670f8b4c8fd2fe828930cd7e905812f4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "118953888377647f61faff831665b0608f95bf5e1d99151edf52828cde35dc9e"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGraduationConferral.ts",
+      "sha256": "ed7272db0505e6e07f170bde09be6f96f2b1d145d7073b20ad214730bfebec0a"
+    },
+    {
+      "path": "sdk/ontology/actions/conductAcademicIntegrityScreening.ts",
+      "sha256": "5b6ced3ac94ff606ab0d80be6353828b0a8bd0331580770fd051d639a74dcaa7"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeGradeEntry.ts",
+      "sha256": "57af1b5b0e6cefaf2269d334cc9194b5817f05f93f95f1a7d2655179b60dee14"
+    },
+    {
+      "path": "sdk/ontology/actions/performJurisdictionEligibilityCheck.ts",
+      "sha256": "8eb0a8b954b8e0bd7f921ebcbe882c6547f6c2c42e234143154660f6adfbd5ee"
+    },
+    {
+      "path": "sdk/ontology/actions/registerStudentIntake.ts",
+      "sha256": "154148eafe61b215bd446a418d1a9c999a9f8f3ef5f2c1c7c38498ef37e326ca"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "289277484477a1cc685705ba7ea4f0cf357f7d8b19afed3cfb4ccfa37935026b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f12deec008f3129b46709e38f4842774578b7b6e462b51e58ad24ceed75eb66d"
+    },
+    {
+      "path": "sdk/ontology/objects/AcademicIntegrityScreening.ts",
+      "sha256": "9960103383488e24d6de3ecd0598478102e193635597b672d4a661a939ea8724"
+    },
+    {
+      "path": "sdk/ontology/objects/CurriculumPhase.ts",
+      "sha256": "36392c93c3ac09e59fe892e4873704f511608592d908f9e851be275aeb3d9550"
+    },
+    {
+      "path": "sdk/ontology/objects/GradeRecord.ts",
+      "sha256": "ba232b06dfeebd88f0612d8015043f58f99b7f1a435c6b89312d8f7ccd7d49b9"
+    },
+    {
+      "path": "sdk/ontology/objects/GraduationEvent.ts",
+      "sha256": "facb8cb9fc3e86512c19b26e4638798c15fafa8b857aea0bac11a5706ceca672"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "99c09059798939de27add6517f3a3d57e2120fa065894edbbe2a2abffb3cd73b"
+    },
+    {
+      "path": "sdk/ontology/objects/StudentRecord.ts",
+      "sha256": "1782fd06bafecbfbfcb6fbd54cf7fbb634c55117c6ef581d2bcbeea6aee4ce99"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
