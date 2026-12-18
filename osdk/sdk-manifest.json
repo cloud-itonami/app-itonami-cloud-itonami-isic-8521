@@ -1,42 +1,34 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-852-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8521",
-  "ontologySha256": "6c48e72d3c4a60f3a3520dc4c66db29bdd0a1995ead066877b113d0ea88b2c49",
-  "ontologyMetadataSha256": "2b1eb62df8a904d736478a12f42ebf5a0353c52df5a9aaccf02e687e6e559252",
-  "sdkTreeSha256": "8ae2b088d7d9735253bc67eb9fc6a7d4f93f3dab9d408938bbc09f7fbf2f81fd",
-  "fileCount": 19,
+  "ontologySha256": "0b3c0627e566cfb8545d8a3ce977b1b6a9301d84ae6fee3bace1ad17fc2f76c5",
+  "ontologyMetadataSha256": "8de181164e214715fbce51df34eac9b5745d1a8eb1765063708ad28411539623",
+  "sdkTreeSha256": "dc038f19b234cf91391ec132f26a56d5df07792dd69bee90fc3f89262acb2e94",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "186d7b10885b79d2bb77f1417c8053ab72dd0e354d9448cce92174708cd1a540"
+      "sha256": "f27bad90624190587402e7f49c266db741baac1cf50528829ec317f19f1114f1"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "af6355db4f763c1fb2c19290ffb4fbe6670f8b4c8fd2fe828930cd7e905812f4"
+      "sha256": "033ee0138a2280ab748ace014673a5f7be0bc4d0d53c995bc6fbf1c3c413c9b9"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "118953888377647f61faff831665b0608f95bf5e1d99151edf52828cde35dc9e"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/approveGraduationConferral.ts",
-      "sha256": "ed7272db0505e6e07f170bde09be6f96f2b1d145d7073b20ad214730bfebec0a"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "272d0324a5d79af84c97ccd21bac1361f97dda1a471461cc85b9137c32a00274"
     },
     {
-      "path": "sdk/ontology/actions/conductAcademicIntegrityScreening.ts",
-      "sha256": "5b6ced3ac94ff606ab0d80be6353828b0a8bd0331580770fd051d639a74dcaa7"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "050d7660590388d5900e3b7aa1ba2f017dc3d21d7fb6391ccab7e1db8ad31a37"
     },
     {
-      "path": "sdk/ontology/actions/finalizeGradeEntry.ts",
-      "sha256": "57af1b5b0e6cefaf2269d334cc9194b5817f05f93f95f1a7d2655179b60dee14"
-    },
-    {
-      "path": "sdk/ontology/actions/performJurisdictionEligibilityCheck.ts",
-      "sha256": "8eb0a8b954b8e0bd7f921ebcbe882c6547f6c2c42e234143154660f6adfbd5ee"
-    },
-    {
-      "path": "sdk/ontology/actions/registerStudentIntake.ts",
-      "sha256": "154148eafe61b215bd446a418d1a9c999a9f8f3ef5f2c1c7c38498ef37e326ca"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "4defbb63ddc7f88ade3772792b5fc60e6b89db84edea266d8e5d25ca095d25c2"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "d3b1cc83d8e5969ce7b55e12d97657318114cca8a8d3235b980dd9603bf35564"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "f12deec008f3129b46709e38f4842774578b7b6e462b51e58ad24ceed75eb66d"
+      "sha256": "dc143bf20259480ba20bd93f98b04567a5b781bdfbfd149c5e3c405781f59115"
     },
     {
-      "path": "sdk/ontology/objects/AcademicIntegrityScreening.ts",
-      "sha256": "9960103383488e24d6de3ecd0598478102e193635597b672d4a661a939ea8724"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "cae88eabe5a444b36c23ce20bad1f815d0d1e9f67f22540e064b3199f3d1fe0c"
     },
     {
-      "path": "sdk/ontology/objects/CurriculumPhase.ts",
-      "sha256": "36392c93c3ac09e59fe892e4873704f511608592d908f9e851be275aeb3d9550"
+      "path": "sdk/ontology/objects/Isic8521ConceptNode.ts",
+      "sha256": "e58d68360636eb8e879e69c701a9de676353d0d998d6054be998de63e1d71dc8"
     },
     {
-      "path": "sdk/ontology/objects/GradeRecord.ts",
-      "sha256": "ba232b06dfeebd88f0612d8015043f58f99b7f1a435c6b89312d8f7ccd7d49b9"
+      "path": "sdk/ontology/objects/Isic8521CrosswalkEdge.ts",
+      "sha256": "8c394dc09b8f090ddb6c73c7a74047e99e628d452e323f78d0a395ad3e0011da"
     },
     {
-      "path": "sdk/ontology/objects/GraduationEvent.ts",
-      "sha256": "facb8cb9fc3e86512c19b26e4638798c15fafa8b857aea0bac11a5706ceca672"
+      "path": "sdk/ontology/objects/Isic8521Receipt.ts",
+      "sha256": "2c47c87fe0a65fd6ccc01b60fd731eaff7a042a1bad0afdc047d4ef655970969"
     },
     {
-      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
-      "sha256": "99c09059798939de27add6517f3a3d57e2120fa065894edbbe2a2abffb3cd73b"
+      "path": "sdk/ontology/objects/Isic8521SchemeEntry.ts",
+      "sha256": "c26009f2b2b72ce1428f96b197321e418700073e0e8b2af1ee09a7612ad0c959"
     },
     {
-      "path": "sdk/ontology/objects/StudentRecord.ts",
-      "sha256": "1782fd06bafecbfbfcb6fbd54cf7fbb634c55117c6ef581d2bcbeea6aee4ce99"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "bf03baf11416b8ba0d0d03234422a20958a76132ad7a1c680a24ef61cc1e896c"
     },
     {
       "path": "sdk/ontology/queries.ts",

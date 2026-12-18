@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-8521" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-852-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.generalsecondaryeducation" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic8521" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic8521" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISIC 8521 Secondary Education Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for general secondary education operations covering student intake, jurisdiction assessment, academic-integrity screening, grading finalization, and graduation finalization." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/general-secondary-education-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-8521 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-8521: cloud-itonami-isic-8521" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic8521ToRepositoryAnchor",
+    "fromObject": "Isic8521SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic8521ToCanonicalParent",
+    "fromObject": "Isic8521SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-8521-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "StudentRecord": "entityId",
-  "JurisdictionAssessment": "entityId",
-  "AcademicIntegrityScreening": "entityId",
-  "GradeRecord": "entityId",
-  "GraduationEvent": "entityId",
-  "CurriculumPhase": "entityId"
+  "Isic8521SchemeEntry": "schemeEntryId",
+  "Isic8521ConceptNode": "conceptNodeId",
+  "Isic8521CrosswalkEdge": "crosswalkEdgeId",
+  "Isic8521Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-student-intake": {
-    "objectType": "StudentRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic8521SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "perform-jurisdiction-eligibility-check": {
-    "objectType": "JurisdictionAssessment",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic8521ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "conduct-academic-integrity-screening": {
-    "objectType": "AcademicIntegrityScreening",
-    "primaryKey": "entityId"
-  },
-  "finalize-grade-entry": {
-    "objectType": "GradeRecord",
-    "primaryKey": "entityId"
-  },
-  "approve-graduation-conferral": {
-    "objectType": "GraduationEvent",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic8521CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
